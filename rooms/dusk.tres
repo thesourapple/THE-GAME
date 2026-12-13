@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://rooms/glade.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Последний просвет"
+start = Vector2(320,257)
+exit = Vector2(510,291)
+initial = PackedVector2Array(201,242,378,89,476,229,548,127)
+edges = PackedVector2Array(39,62,39,247,598,86,598,282)
+waves = PackedInt32Array(2,3)
+tint = Color(1.13,0.89,0.8,1)
+pines = PackedVector2Array(122,154,419,161,550,225)
+rocks = PackedVector2Array(271,139,158,252)
+stumps = PackedVector2Array(450,77,78,224)

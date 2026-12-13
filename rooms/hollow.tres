@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://rooms/glade.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Синяя низина"
+start = Vector2(68,170)
+exit = Vector2(320,60)
+initial = PackedVector2Array(236,76,313,265,494,157)
+edges = PackedVector2Array(44,110,44,279,592,133,592,263)
+waves = PackedInt32Array(2)
+tint = Color(0.74,0.91,1.14,1)
+pines = PackedVector2Array(160,230,395,155,520,235)
+rocks = PackedVector2Array(228,154,440,251)
+stumps = PackedVector2Array(98,98,516,92)

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://rooms/glade.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Мшистая поляна"
+start = Vector2(194,184)
+exit = Vector2(608,170)
+initial = PackedVector2Array(365,118,453,181,381,257)
+edges = PackedVector2Array(39,84,39,256,596,84,596,256)
+waves = PackedInt32Array(2,3)
+tint = Color(1,1,1,1)
+pines = PackedVector2Array(162,124,473,235)
+rocks = PackedVector2Array(312,221)
+stumps = PackedVector2Array(480,128)
