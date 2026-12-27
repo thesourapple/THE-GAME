@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://side/actors/enemy_type.gd" id="1"]
+[ext_resource type="Texture2D" path="res://side/actors/frames/runner.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = 2
+texture = ExtResource("2")
+pose = 2
+speed = 53.0
+attack_seconds = 0.6

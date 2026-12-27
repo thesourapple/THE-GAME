@@ -1,0 +1,548 @@
+// Parts at 2x scale. Each 40 px tile has its own attachment point in figure.gd.
+pal({ k:"#22282b", s:"#474e52", a:"#686f72", b:"#878d90", c:"#acb0b1",
+      d:"#d2d4d1", e:"#f5f3e6", u:"#12191e", v:"#34404a", w:"#66727a", h:"#bec5c0", t:"#db914c" })
+ramps("ksabcde","uvwh")
+const part=(id,...ops)=>sprite("_"+id,{w:40,h:40},...ops)
+part("head",
+  poly([13,14,17,11,23,11,27,14,28,18,27,19,29,22,27,23,26,28,22,29,17,26,13,22,12,18],"s"),
+  poly([13,14,16,11,23,11,27,14,27,20,24,24,21,26,17,24,13,21],"c"),
+  poly([12,15,14,13,14,18,18,21,20,23,26,24,25,27,22,28,16,25,12,21],"b"),
+  poly([16,13,19,11,23,11,26,14,27,18,23,18,22,20,18,18],"d"),
+  poly([25,18,27,18,26,19,29,22,25,22],"c"),
+  line(14,13,17,11,"e"),hline(17,11,6,"e"),hline(22,27,4,"c"))
+part("chest",
+  poly([12,3,18,1,25,2,29,7,30,14,27,20,26,31,21,37,15,36,11,33,13,24,10,15,10,7],"a"),
+  poly([17,2,25,3,29,8,30,13,27,20,26,28,20,32,15,28,17,21,13,14],"c"),
+  poly([18,14,25,15,29,13,26,19,24,19,23,23,18,25,16,22],"b"),
+  poly([19,4,24,3,28,7,29,12,25,13,20,10],"d"),
+  poly([13,22,16,28,24,30,26,27,26,33,21,38,15,36,11,33],"b"),
+  line(10,7,10,14,"d"),line(11,14,13,21,"b"),line(17,1,23,1,"e"))
+part("thigh",
+  poly([14,4,19,1,25,3,27,10,27,16,24,25,24,31,21,34,17,33,15,30,15,24,13,16,13,8],"a"),
+  poly([15,3,22,2,25,5,27,13,24,25,23,31,18,32,16,26,17,21,14,14],"c"),
+  poly([14,4,18,2,19,13,22,18,19,25,17,30,15,25,13,16],"b"),
+  poly([21,5,24,4,26,10,26,17,23,21,22,13],"d"),line(15,4,13,9,"d"))
+part("shin",
+  poly([16,4,20,2,24,4,24,12,22,22,22,31,18,32,16,24,14,16,15,10],"a"),
+  poly([17,5,22,4,24,7,23,14,21,24,21,29,18,28,18,23,16,18,15,14],"b"),
+  poly([20,4,23,5,23,13,22,20,21,26,20,20,18,14],"c"),
+  line(22,5,22,9,"d"),line(15,11,15,15,"c"))
+part("foot",poly([17,17,22,17,24,20,30,21,31,24,17,24,16,22],"a"),
+  poly([17,17,22,17,26,21,30,22,28,23,17,22],"b"),line(21,17,26,21,"c"),hline(17,23,13,"s"))
+part("upper",poly([15,3,20,1,25,4,25,11,23,18,23,24,19,26,16,24,15,14,14,9],"a"),
+  poly([15,4,19,1,24,3,25,8,23,15,22,23,18,23,17,15,15,10],"c"),
+  poly([18,13,24,9,23,16,21,23,18,23],"b"),circ(20,6,4,"d"),
+  line(16,4,19,2,"e"),hline(19,2,4,"e"),line(15,6,15,9,"d"))
+part("lower",poly([17,4,21,3,24,7,24,12,22,19,22,24,18,24,17,18,15,11],"a"),
+  poly([18,4,21,4,24,8,23,14,21,19,21,23,19,23,17,14,16,9],"c"),
+  line(17,6,17,11,"d"),line(18,12,19,17,"d"))
+part("hand",poly([17,17,22,17,24,21,23,25,20,26,16,24,16,19],"a"),
+  poly([18,17,22,17,24,20,23,23,18,24,16,22],"c"),line(17,18,21,18,"e"),hline(19,20,5,"d"))
+part("reach",poly([17,18,21,17,26,18,30,22,29,24,25,22,21,22,20,25,18,23],"a"),
+  poly([17,18,22,17,26,18,29,20,30,22,25,20,22,21,18,21],"c"),hline(20,17,6,"d"))
+part("neck",line(20,5,20,21,"b",9),line(22,5,22,16,"a",4))
+part("gun",grid(15,10,`
+  ...uu............u....
+  ...wu............w....
+  .uuuuuuuuuuuuuuuuuuuuu
+  uvhvhvwhhhhhhhhhhhhwu.
+  uvwvwvvvuvvvvvvvvvvvu.
+  uvvvvvvvvvvvvvvvvvvvu.
+  .uuuuuuuuuuuuuuuuuuu..
+  ...uvvvu.u..uu........
+  ...uvvu..u..u.........
+  ..uvvuuuuuuu..........
+  ..uvvvu...............
+  .uvvvu................
+  .uvvvu................
+  .uuuuu................`),px(33,11,"t"))
+part("blade",rect(16,19,10,3,"u"),rect(23,17,2,7,"v"),
+  poly([25,18,39,18,34,21,31,22,25,22],"w"),hline(25,18,14,"e"),hline(25,19,11,"h"))
+const bones=["head","chest","thigh","shin","foot","upper","lower","hand","reach","neck","gun","blade"]
+sprite("mannequin",{w:40*bones.length,h:40},...bones.map((name,i)=>stamp("_"+name,40*i,0)))
+
+// Channel 08. The actor is about 50 world pixels tall. Design the pieces at
+// that exact scale, with a 2x storage grid for the existing gun and car views.
+// Portraits, hands and boots pivot on (10,10). A limb starts at (10,3).
+function cell(id,x,y,rows){
+  const content=rows.trim().split(/\s+/)
+  if (x<0 || y<0 || content.some(row=>row.length+x>20) || y+content.length>20)
+    throw Error("Outside actor cell "+id)
+  const big=content.map(row=>[...row].map(k=>k+k).join(""))
+  part(id,grid(x*2,y*2,big.flatMap(row=>[row,row]).join("\n")))
+}
+pal({
+  K:"#1c202b", H:"#352627", J:"#563731", Z:"#714238",
+  R:"#ba6545", S:"#ee995e", F:"#ffbe80", L:"#ffe1a3",
+  A:"#16313d", B:"#1e484e", C:"#246163", D:"#397e78", E:"#71a693",
+  W:"#ffe7b8", P:"#20253a", Q:"#303c54", T:"#465976", U:"#687889",
+  Y:"#643b29", O:"#a15c30", G:"#d28b3d", M:"#ffc668", N:"#754539"
+})
+// A one-cell eye and the step from the brow to the nose survive a turn.
+const brow=`
+ .....JJ..
+ ..JJJJJHH
+ .JJHHHHHH
+ JHHHHHFF.
+ .HHHHHSF.
+ HHHSHS`
+for(const [name,eye] of [["traveler","K"],["blink","S"]]){
+  cell(name,5,4,brow+eye+`F.
+ .HHSHSFFL
+ ..HHSHFF.
+ ...RSHJHH
+ ....SHJJ.`)
+}
+cell("sea_coat",5,0,`
+ .DDDDDC...
+ .BCCCCCBA.
+ .BOGGBCWBA
+ BBOCCOBWWB
+ ABBCCCOBWB
+ ABBCCCOBWB
+ ABCCCCOBWB
+ ABBCBOCBWB
+ ABBBOCCBWA
+ ABBCCCCBWA
+ .BBCCCBBAA
+ .BBCCCBBAP
+ .BBCCCBBAP
+ .BBBCBBBAP
+ .BBCCBBBAP
+ .BCBBBBBAA
+ .ABBBAAAAP
+ ..PPPPP...`)
+cell("canvas",0,1,`
+ ...YYYOGG
+ .GMMMMGO.
+ OMMMMMGY.
+ GGGYGGGY.
+ OGWHOOOY.
+ OOYYGGOY.
+ YGGGGGOY.
+ YGGGGOOY.
+ GGOOOOOY.
+ OGYOOGOY.
+ OOYOOOYY.
+ .YYYYYY..`)
+cell("denim",7,1,`
+ .PPQQ.
+ PQQQQQ
+ PQQQQT
+ PQQQQT
+ PQQQQT
+ PQQQQQ
+ PQQQQQ
+ .PQQQQ
+ .PQQQQ
+ .PQQQT
+ .PQQQT
+ .PQQQQ
+ .PQQQQ
+ .PPQQ.`)
+cell("jeans",7,1,`
+ ..QQQQ
+ .PQQQQ
+ .PQQQT
+ .PQQQQ
+ .PQQQQ
+ .PQQQ.
+ .PQQQ.
+ .PQQQ.
+ .PQQQ.
+ .PQQQ.
+ .PQQQT
+ .PQQQT
+ .PPQQ.
+ ..PPP.`)
+cell("leather",8,7,`
+ YYOJ...
+ YYYO...
+ JYOOO..
+ JYYYYYY
+ HHJHHHH`)
+cell("rolled",7,1,`
+ ..DDG.
+ .DCCCO
+ BCCCCO
+ BCCCCO
+ BCCCCO
+ BCCCOO
+ BCCCB.
+ BBCCB.
+ DEEEE.
+ DDDDD.
+ .RRSS.`)
+cell("sun_arm",8,1,`
+ .RSS
+ RSSF
+ RSSF
+ RSSF
+ RSSF
+ RSSF
+ RSSF
+ .SSF
+ .SSF
+ .SSF`)
+cell("palm",8,9,`
+ .SSS
+ RSSF
+ RSSF
+ .RS.`)
+cell("nape",8,1,`
+ .RSS
+ RSSS
+ RSSS
+ RRSS
+ RRRS
+ RRRS
+ RSSS
+ RSSS
+ .RS.`)
+const kit=["gun","blade"]
+const cast=(name,tiles)=>sprite(name,{w:tiles.length*40,h:40},...tiles.map((t,i)=>stamp("_"+t,i*40,0)))
+cast("survivor",["traveler","sea_coat","denim","jeans","leather","rolled","sun_arm","palm","reach","nape",...kit])
+
+// Sick skin is desaturated on purpose. The only common bright spot is the eye.
+// z,m,l = shadow, lit skin, bone. The sockets remain legible at 1x.
+pal({
+  z:"#645e52", m:"#a7a177", l:"#d0ca94", i:"#ffffca", g:"#363439", j:"#28242e",
+  x:"#672e28", o:"#9d3e25", r:"#ce592a", y:"#f4883c", f:"#f6cf86",
+  a:"#403337", b:"#584440", c:"#83614a", d:"#25212a",
+  n:"#937052", e:"#cbac76", h:"#eed39a", q:"#52464a",
+  V:"#56243a", X:"#873145", I:"#b2434b", t:"#6b787b",
+  v:"#273348", w:"#3b4661", p:"#bbc2a3", u:"#8a9885"
+})
+cell("tufts",5,4,`
+ ..g..g....
+ .gjjjjj.g.
+ ggjjjjjjj.
+ .jjjjjmjjg
+ gjjjjmmml.
+ .jjjjmggg.
+ .jjmzmzim.
+ ..gzmmmmlm
+ ...zzmjjj.
+ ....zmj...
+ .....zmz..`)
+cell("bald",5,5,`
+ ....mml..
+ ..mmllll.
+ .gmmlllll
+ ggzzmllll
+ gggzmggg.
+ .ggmmmzim
+ ..gzmmlml
+ ...zmmjj.
+ ....zmj..
+ .....zmz.`)
+cell("mane",4,4,`
+ ...j.gj...
+ ..jjjjjjj.
+ .gjjjjjjjj
+ jjjjjjjmjj
+ .jjjjjppp.
+ jjjjjppgg.
+ .jjjuguig.
+ ..jgupuppp
+ ...gupjjj.
+ ....gumjg.
+ ......uu..`)
+cell("sinew",8,1,`
+ .zmm
+ zzmm
+ zzmm
+ zzmm
+ zzmm
+ zzmm
+ zzmm
+ zzmm
+ zzmm
+ .zm.`)
+cell("grasp",8,8,`
+ ..mmm..
+ zmmlll.
+ zmmmm.m
+ .zm..m.
+ ...m...`)
+cell("bare",8,1,`
+ .zmm
+ zmml
+ zmml
+ zmm.
+ zmm.
+ zmm.
+ zmm.
+ zmm.
+ .mm.
+ .zm.`)
+cell("workwear",5,0,`
+ .rryry....
+ .orrrrrox.
+ orrrrrorox
+ orrrrrooox
+ orrrrrooox
+ orrrrrooox
+ xrrrrrooox
+ xfffffffnx
+ xfffffffnx
+ .orrrrooox
+ .orrrrooox
+ .orrrrooo.
+ xoorroooo.
+ xoorrooxo.
+ xoxrooxxx.
+ xo.ooo.xxx
+ x..ox....x`)
+cell("hi_vis",7,1,`
+ ..rry.
+ .rrryr
+ orrrry
+ orrrry
+ orrrry
+ orrrrr
+ efffff
+ efffff
+ orrrro
+ oor.ro
+ .o..o.`)
+cell("worker_arm",8,1,`
+ oorr
+ orrr
+ orro
+ oo.o
+ zmml
+ zmml
+ zmm.
+ zmm.
+ zmm.
+ .mm.`)
+cell("canvas_pants",7,1,`
+ .aabb.
+ aabbbb
+ aabbbc
+ aabbbc
+ aabbbb
+ aabbbb
+ .abbbb
+ .aabbb
+ .aabbb
+ .aabbb
+ .aabbc
+ .aabmm
+ .aabmb
+ ..aab.`)
+cell("torn_leg",7,1,`
+ ..aabb
+ .aabbb
+ .aabbc
+ .aabbb
+ .aabbb
+ .aabbb
+ .abbb.
+ .abbb.
+ .abbb.
+ .aab..
+ .aab..
+ .a.b..
+ .azz..
+ .azm..`)
+cell("workshoe",8,8,`
+ ddg....
+ dggg...
+ dgggggg
+ ddgdddd`)
+cell("sunday",5,0,`
+ .ehhhh....
+ .eeehheeh.
+ neeeehheeh
+ neeeeeenh.
+ neeeeeenne
+ neeeeeeene
+ .eeeeeeeen
+ .neeeeeeen
+ .neeeeeeen
+ .neeeeeene
+ .neeeneeen
+ .neenneee.
+ neeeenee..
+ neeeeeeen.
+ neeheeee..
+ e.heene...
+ ..e...e...`)
+cell("linen",7,1,`
+ ..ehh.
+ .eeehh
+ neeheh
+ neeeeh
+ neeeeh
+ neeneh
+ neeeeh
+ nnnnee
+ .zmmm.
+ .zmmm.`)
+cell("old_arm",8,1,`
+ zmmm
+ zmmm
+ zmmm
+ zmmm
+ zmm.
+ zmm.
+ zmm.
+ zmm.
+ .mm.
+ .mm.`)
+cell("slacks",7,1,`
+ .aabb.
+ aabbbc
+ aabbbc
+ aabbbc
+ aabbbb
+ aabbbb
+ aabbbb
+ aabbbb
+ .abbbb
+ .abbbb
+ .abbbb
+ .abbb.
+ .aabb.
+ .aab..`)
+cell("trouser",7,1,`
+ ..abb.
+ .aabbb
+ .aabbb
+ .aabbb
+ .aabbb
+ .abbb.
+ .ambb.
+ .ammb.
+ .ambb.
+ .abb..
+ .abb..
+ .abb..
+ .aabb.
+ .aabb.`)
+cell("singlet",5,0,`
+ ...XXup...
+ .uuXXup...
+ .uupXXp...
+ .uupXXpp.X
+ .uuuuIXpIX
+ .VuuXXXXIX
+ .VXXXXXXIX
+ .VXXXXXXX.
+ .VXXXXXXX.
+ .VXXuXXXV.
+ .VXuXXXXV.
+ .VXXXXXXV.
+ VXXXXXXVV.
+ VXXVXXVVV.
+ XXV.VVV.X.
+ X...V.....`)
+cell("sprinter",7,1,`
+ ..upp.
+ .uuppp
+ .uuppp
+ .uuppp
+ .uuppp
+ .uupp.
+ .uupp.
+ .uupp.
+ ..upp.
+ ..upp.
+ ..uu..`)
+cell("wrist",8,1,`
+ .uup
+ uupp
+ uupp
+ uupp
+ uupp
+ uupp
+ .upp
+ .upp
+ .upp
+ .up.`)
+cell("tights",7,1,`
+ .vvww.
+ vvwwww
+ vvwwww
+ vvwwww
+ vvwwwt
+ .vwuup
+ .vvwww
+ .vvwww
+ .vvwww
+ ..vwww
+ ..vwww
+ ..vwup
+ ..vuup
+ ...uu.`)
+cell("track",8,1,`
+ .uup
+ vwww
+ vwww
+ vwww
+ vwww
+ vwww
+ vww.
+ vww.
+ vuw.
+ vuu.
+ vww.
+ vww.
+ .uu.
+ .uu.`)
+// Shared gear has its own strip. Body sheets retain the original 12 sockets.
+cell("tie",9,2,`
+ ggg
+ jg.
+ .g.
+ .g.
+ .g.
+ .g.
+ .g.
+ .g.
+ .gj
+ .gj
+ .gj
+ .g.`)
+cell("scabbard",8,7,`
+ .gK.
+ .gK.
+ .gK.
+ qUgg
+ .HYK
+ .ZYK
+ .NJK
+ .NJK
+ .NJK
+ .JHK
+ .JHK
+ .HH.`)
+cell("empty",8,10,`
+ qUgg
+ .HYK
+ .ZYK
+ .NJK
+ .NJK
+ .NJK
+ .JHK
+ .JHK
+ .HH.`)
+cell("turn",5,4,`
+ ...JJJ...
+ .JJJJJJH.
+ JHHHHHHHH
+ HHHSSFFSH
+ HHSFFFFSH
+ .SKSFSSKS
+ .RSFFLFSS
+ .RHSSSSHS
+ ..HHHHHH.
+ ...JJJJ..`)
+cast("field_gear",["canvas","blink","tie","scabbard","turn","empty"])
+for(const [name,parts] of [
+  ["infected",["tufts","workwear","canvas_pants","torn_leg","workshoe","hi_vis","worker_arm"]],
+  ["limping",["bald","sunday","slacks","trouser","workshoe","linen","old_arm"]],
+  ["faded",["mane","singlet","tights","track","workshoe","sprinter","wrist"]]
+]) cast(name,[...parts,"palm","grasp","sinew",...kit])

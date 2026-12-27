@@ -1,0 +1,39 @@
+{
+  "cell": [
+    112,
+    112
+  ],
+  "anchor": [
+    42,
+    104
+  ],
+  "columns": 6,
+  "frames": [
+    "arrival",
+    "stride",
+    "ladder",
+    "pack",
+    "carry",
+    "aim",
+    "draw",
+    "iron",
+    "windup",
+    "smear",
+    "strike",
+    "items"
+  ],
+  "items": {
+    "pack": [
+      10,
+      15,
+      15,
+      21
+    ],
+    "rebar": [
+      6,
+      42,
+      34,
+      3
+    ]
+  }
+}

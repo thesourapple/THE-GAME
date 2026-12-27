@@ -4,3 +4,19 @@
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Local captures and review exports. Keep atlas inputs and runtime sheets.
+/side/source/*.mp4
+/side/source/*.zip
+/side/source/actors-08*.png
+/side/source/road-cast.png
+/side/source/road-preview.png
+/side/source/station-08-*.png
+/side/source/traffic-08*.png
+/side/source/workshop-preview.png
+/side/source/survivor/*.gif
+/side/source/survivor/Comparison.png
+/side/source/survivor/Combat*.png
+/side/source/survivor/In-game*.png
+/side/source/survivor/station-*.png
+/side/source/survivor/store-*.png

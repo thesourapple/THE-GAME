@@ -1,0 +1,221 @@
+extends "res://tests/repair_test.gd"
+
+func mouse(at: Vector2,down: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.position = at
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = down
+	hud._input(event)
+
+func visit(x: float,id: String,frames := 94) -> void:
+	g.hero.position.x = x
+	g.camera = g.camera_goal()
+	use_at(id,frames)
+
+func peaceful() -> void:
+	g.restart(true)
+	for e in [g.street,g.clerk,g.scavenger,g.lookout]:
+		e.hp = 0
+	g.crowd.clear()
+	g.select_actors()
+
+func pack_test() -> void:
+	g.restart(true)
+	visit(1423,"fuel",1)
+	g.hero.position.x = 1300
+	g.crowd.noise(g)
+	tap(KEY_I)
+	var old: float = g.age
+	var positions: Array = g.foes.map(func(e): return e.position)
+	var wait: float = g.crowd.waves.road.wait
+	advance(300,1)
+	check(g.page=="bag" and g.age==old and g.hero.position.x==1300,"open freezes physics")
+	check(positions==g.foes.map(func(e): return e.position) and g.crowd.waves.road.wait==wait,"actors and wave paused")
+	var at: Vector2 = hud.ORIGIN+Vector2(50,50)
+	mouse(at,true)
+	tap(KEY_R)
+	mouse(at+Vector2(0,126),false)
+	check(g.pack.items[0].rot and g.pack.items[0].at==Vector2i(0,1),"rotate and drop")
+	mouse(at+Vector2(0,126),true)
+	mouse(at+Vector2(252,0),false)
+	check(g.pack.items[0].at==Vector2i(0,1),"overlap rejected")
+	check(g.pack.valid(),"non-overlapping cells")
+	check(not g.route.discard(0,g),"equipped knife retained")
+	check(g.route.discard(1,g) and not g.repair.collected("fuel",g),"loose fuel not carried")
+	tap(KEY_I)
+	use_at("drop_1",1)
+	check(g.pack.has("fuel") and g.pack.used()==8,"recover fuel")
+	g.pack.add("ammo",20)
+	g.combat.reserve = 20
+	g.pack.add("ammo",7)
+	check(g.pack.amount("ammo")==27,"ammo stack split")
+	check(g.pack.spend("ammo",11) and g.pack.amount("ammo")==16,"stack consumption")
+	check(g.pack.sort_pack() and g.pack.valid(),"organize pack")
+	var small = g.Pack.new()
+	for i in 31:small.add("can",2)
+	small.add("ammo",23)
+	check(not small.add("ammo",2) and small.amount("ammo")==23,"full pack has atomic stack pickup")
+	g.pack = small
+	g.hero.position.x = 2254
+	use_at("filter",1)
+	check(g.route.items.has("filter"),"failed pickup stays in world")
+	g.restart(true)
+	g.hero.position.x = 1800
+	g.crowd.noise(g)
+	var before: int = g.foes.size()
+	advance(220)
+	check(g.foes.size()==before,"warning before first arrival")
+	advance(90)
+	check(g.foes.size()==before+1,"only first wave member arrives")
+	var count: int = g.crowd.used.size()
+	g.crowd.noise(g)
+	check(g.crowd.used.size()==count,"same port not flooded twice")
+
+func station_story() -> void:
+	peaceful()
+	visit(3660,"home",36)
+	check(g.page=="talk" and not g.district.flags.has("inside"),"closed home dialogue")
+	tap(KEY_1)
+	check(g.district.flags.has("asked"),"accepted optional quest")
+	g.district.reply("filter",g)
+	check(not g.pack.has("filter"),"trade needs food")
+	g.pack.add("can")
+	g.district.reply("filter",g)
+	check(g.pack.has("filter") and not g.pack.has("can"),"trade")
+	tap(KEY_ESCAPE)
+	visit(4630,"dock",38)
+	check(g.area()=="road","back door locked")
+	visit(4300,"market")
+	check(g.area()=="market" and g.hero.position.x==55,"enter through storefront")
+	visit(710,"back")
+	check(g.area()=="road" and g.hero.position.x==4630 and g.district.flags.has("dock"),"unlock shortcut")
+	visit(4630,"dock")
+	check(g.hero.position.x==710 and g.area()=="market","dock works both ways")
+	visit(710,"back")
+	visit(5030,"plant")
+	check(g.area()=="plant","power plant entrance")
+	visit(124,"supply_124",1)
+	visit(554,"log",36)
+	check(g.district.flags.has("record"),"heard log")
+	visit(55,"out")
+	visit(3660,"home",36)
+	tap(KEY_1)
+	check(g.district.flags.has("inside") and g.page=="","told operator the truth")
+	visit(3660,"home")
+	check(g.area()=="home","operator unlocked house")
+	visit(323,"host",36)
+	tap(KEY_1)
+	check(g.district.flags.has("van") and g.district.flags.has("radio"),"passenger and radio")
+	tap(KEY_ESCAPE)
+	visit(55,"out")
+	tap(KEY_T)
+	check(g.note.begins_with("Канал 08"),"radio check")
+	visit(3830,"van",40)
+	check(g.district.ready("van") and not g.pack.has("fuel"),"fill van")
+	finish(3830,"van")
+
+func finish(x: float,id: String) -> void:
+	visit(x,id,50)
+	check(g.repair.leaving and g.district.ending==id,"departure "+id)
+	advance(425)
+	check(g.finished and not g.inside and g.area()=="road","ending "+id)
+	tap(KEY_ENTER)
+	check(g.ride<g.DRIVE and g.district.flags.is_empty(),"new story")
+
+func other_cars() -> void:
+	peaceful()
+	visit(3070,"donor",38)
+	check(not g.pack.has("plugs"),"cannot take parts bare-handed")
+	visit(1530,"shop")
+	visit(793,"tools",1)
+	visit(64,"shop")
+	visit(3070,"donor",36)
+	check(g.pack.has("plugs"),"removed plugs")
+	visit(4300,"market")
+	visit(630,"supply_630",1)
+	visit(572,"supply_572",1)
+	visit(55,"out")
+	visit(4080,"wagon",37)
+	check(g.district.flags.has("wagon"),"assess wagon")
+	for i in 3:visit(4080,"wagon",40)
+	check(g.district.ready("wagon"),"wagon ready without pickup")
+	finish(4080,"wagon")
+	peaceful()
+	g.pack.add("tools")
+	visit(2812,"wreck",39)
+	check(g.crowd.alarm>0 and g.crowd.waves.road.left==4 and g.pack.has("brake"),"alarm and cable")
+	visit(4300,"market")
+	visit(488,"supply_488",1)
+	visit(55,"out")
+	visit(3330,"garage")
+	visit(411,"bike",40)
+	check(g.district.next_part("bike",g)=="brake","jack required for wheel only")
+	visit(240,"supply_240",1)
+	visit(531,"supply_531",1)
+	for i in 3:visit(411,"bike",39)
+	check(g.district.ready("bike") and g.pack.has("jack"),"bike ready")
+	finish(411,"bike")
+
+func save_test() -> void:
+	g.restart(true)
+	var tmp := "user://test-auto-%s-%s.bin"%[OS.get_process_id(),Time.get_ticks_usec()]
+	g.checkpoints.path = tmp
+	visit(1423,"fuel",1)
+	g.hero.position.x = 4080
+	g.pack.add("brake")
+	tap(KEY_B)
+	check(g.page=="storage" and g.boot()=="wagon","wagon opens")
+	mouse(hud.storage_origin(0)+Vector2(g.pack.items[2].at)*89+Vector2(26,26),true)
+	check(g.lockers.wagon.has("brake") and not g.pack.has("brake"),"moved to boot")
+	mouse(hud.storage_origin(1)+Vector2(26,26),true)
+	check(g.pack.has("brake") and not g.lockers.wagon.has("brake"),"return from boot")
+	check(g.transfer(true,2) and not g.transfer(true,0),"only loose items can move")
+	tap(KEY_B)
+	g.hero.hp = 66
+	g.crowd.noise(g)
+	g.scavenger.hp = 0
+	g.district.flags.asked = true
+	g.repair.fitted.filter = true
+	g.save_point("road")
+	visit(4300,"market")
+	var counts: int = g.foes.size()
+	var before: Dictionary = g.route.items.duplicate(true)
+	check(g.checkpoints.latest.key=="market" and g.checkpoints.visited.size()==2,"new checkpoint")
+	visit(142,"loot_142",1)
+	g.hero.hp = 1
+	g.save_point("market")
+	check(g.checkpoints.latest.hp==66,"repeat visit preserves original")
+	g.restart(false)
+	g.checkpoints.path = tmp
+	check(g.checkpoints.read_slot(),"read serialized game")
+	g.open_page("resume")
+	tap(KEY_ENTER)
+	check(g.area()=="market" and g.hero.hp==66 and g.pack.has("fuel") and g.hero.has_knife,"loaded position, health and cargo")
+	check(g.lockers.wagon.has("brake") and not g.lockers.pickup.has("brake") and not g.pack.has("brake"),"locker ownership persisted")
+	check(g.route.items==before and g.foes.size()==counts and g.scavenger.hp==0,"loot and enemies persisted")
+	check(g.district.flags.has("asked") and g.repair.fitted.has("filter") and g.crowd.waves.has("road"),"quest, repair and alarm persisted")
+	g.hero.hp = 0
+	tap(KEY_ENTER)
+	check(g.hero.hp==66 and g.area()=="market","retry")
+	var f := FileAccess.open(tmp,FileAccess.WRITE)
+	f.store_var({"version":-1,"slots":false})
+	f.close()
+	check(g.checkpoints.read_slot() and g.checkpoints.latest.key=="road","recover previous valid save")
+	DirAccess.remove_absolute(tmp)
+	DirAccess.remove_absolute(tmp+".bak")
+
+func run() -> void:
+	var scene = load("res://Highway.tscn").instantiate()
+	root.add_child(scene)
+	g = scene.get_node("Frame/Pixels/Road")
+	hud = scene.get_node("HUD")
+	g.set_physics_process(false)
+	hud.set_process_input(false)
+	pack_test()
+	station_story()
+	other_cars()
+	save_test()
+	print("District: ",checks," checks, ",failures," failures")
+	scene.queue_free()
+	await process_frame
+	quit(1 if failures else 0)

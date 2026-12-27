@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://side/stage.gd" id="1"]
+[ext_resource type="Script" path="res://side/figure.gd" id="2"]
+[ext_resource type="Script" path="res://side/hud.gd" id="3"]
+[ext_resource type="Script" path="res://side/landscape.gd" id="4"]
+
+[node name="Station" type="Node"]
+
+[node name="Frame" type="SubViewportContainer" parent="."]
+texture_filter = 1
+offset_right = 1920.0
+offset_bottom = 1080.0
+stretch = true
+stretch_shrink = 5
+
+[node name="Pixels" type="SubViewport" parent="Frame"]
+handle_input_locally = false
+size = Vector2i(384,216)
+canvas_item_default_texture_filter = 0
+render_target_update_mode = 4
+
+[node name="Road" type="Node2D" parent="Frame/Pixels"]
+script = ExtResource("1")
+
+[node name="Landscape" type="Node2D" parent="Frame/Pixels/Road"]
+z_index = -2
+script = ExtResource("4")
+
+[node name="Man" type="Node2D" parent="Frame/Pixels/Road"]
+script = ExtResource("2")
+
+[node name="Guard" type="Node2D" parent="Frame/Pixels/Road"]
+script = ExtResource("2")
+infected = true
+
+[node name="Operator" type="Node2D" parent="Frame/Pixels/Road"]
+script = ExtResource("2")
+infected = true
+low_arm = true
+slow_stride = 0.91
+
+[node name="Effects" type="Node2D" parent="Frame/Pixels/Road"]
+z_index = 2
+
+[node name="HUD" type="Control" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("3")

@@ -10,19 +10,20 @@ config_version=5
 
 [application]
 
-config/name="Forest Return — Учебная поляна"
-run/main_scene="res://Clearing.tscn"
+config/name="Ground Control"
+run/main_scene="res://Highway.tscn"
 config/features=PackedStringArray("4.8")
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/window_width_override=1920
-window/size/window_height_override=1080
+window/size/window_width_override=1536
+window/size/window_height_override=864
 window/stretch/mode="viewport"
 
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

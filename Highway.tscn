@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://Station.tscn" id="1"]
+[ext_resource type="Script" path="res://side/highway.gd" id="2"]
+[ext_resource type="Script" path="res://side/highway_art.gd" id="3"]
+[ext_resource type="Script" path="res://side/highway_hud.gd" id="4"]
+[ext_resource type="Script" path="res://side/highway_frame.gd" id="5"]
+
+[node name="Highway" instance=ExtResource("1")]
+
+[node name="Frame" parent="." index="0"]
+stretch = false
+stretch_shrink = 1
+script = ExtResource("5")
+
+[node name="Pixels" parent="Frame" index="0"]
+size_2d_override = Vector2i(384, 216)
+size_2d_override_stretch = true
+
+[node name="Road" parent="Frame/Pixels" index="0"]
+script = ExtResource("2")
+
+[node name="Landscape" parent="Frame/Pixels/Road" index="0"]
+script = ExtResource("3")
+
+[node name="HUD" parent="." index="1"]
+script = ExtResource("4")

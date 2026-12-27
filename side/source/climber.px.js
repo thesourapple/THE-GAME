@@ -1,0 +1,89 @@
+// Three orthographic views. Keep hip (16,29), rung grips and soles
+// registered to the same points used by ladder_pose.gd.
+pal({k:"#1c202b",h:"#352627",a:"#483031",b:"#563731",c:"#754539",
+ d:"#d28b3d",e:"#ffc668",f:"#ffbe80",r:"#ba6545",j:"#16313d",
+ s:"#1e484e",l:"#246163",L:"#397e78",n:"#303c54",w:"#576871",
+ v:"#899388",S:"#643b29",u:"#a15c30",W:"#ffe7b8"})
+sprite("_satchel",{w:12,h:14},`
+ ..dddddddd..
+ .deeeeeeeed.
+ deeeeeeeeedu
+ deeeeeeeeedu
+ uuuuuSSuuuuS
+ uuuuuWSuuuuS
+ uddddSSddduS
+ uddddddddduS
+ uddddddddduS
+ uduuuuuuuuuS
+ uuuuSSSuuuuS
+ .uuuuuuuuuSS
+ .SSSSSSSSSS.
+ ..S......S..`)
+sprite("climber",{w:128,h:32},c=>{
+ for(let [x,shift] of [[0,0],[64,-5],[96,-2]]){
+   const back=x===0
+   const p=x+10+shift
+   c.rect(x+14,9,5,5,"r")
+   c.poly([x+9,15,x+13,12,x+20,12,x+23,14,x+21,26,x+22,29,x+10,29,x+11,25],"s")
+   c.rect(x+11,14,11,14,"l")
+   c.hline(x+11,14,11,"L")
+   c.rect(x+12,12,9,2,"s")
+   c.hline(x+12,12,9,"L")
+   c.rect(x+11,26,10,3,"s")
+   c.rect(x+11,29,10,2,"n")
+   c.line(x+10,15,p+3,20,"u",2)
+   c.line(x+21,15,p+8,21,"u",2)
+   if(!back)c.line(x+20,14,x+22,17,"L",2)
+   c.stamp("_satchel",p,16)
+ }
+ c.grid(11,2,`
+   ...bbbbb..
+   ..bbbhhhh.
+   .bbhhhhhhh
+   hhhhhhhhhh
+   .hhhhhhhh.
+   rhhhhhhhhr
+   .hhhhhhaa.
+   ..hhhhhhr.
+   ...hrrr...`)
+ c.grid(78,2,`
+   ....bbbb..
+   ..bbbhhhh.
+   .bhhhhhhh.
+   hhhhhhhfff
+   .hhhhhhrff
+   hhhhrhfrhf
+   .hhhrhffrf
+   ..hhhhrhh.
+   ...hrrhhh.
+   .....rrhhh`)
+ c.grid(107,2,`
+   ...bbbb...
+   ..bbbhhhh.
+   .bbhhhhhh.
+   hhhhhhhhhh
+   .hhhhhhhhr
+   hhhhhhhfhr
+   .hhhhhhrrf
+   ..hhhhhhr.
+   ...hhrrhh.`)
+ c.grid(33,1,`
+    .aaaa.
+    acccca
+    abbbba
+    abbbba
+    haaaah
+    .hhhh.`)
+ c.grid(41,1,`
+    .aaaa.
+    abbbba
+    acbbca
+    abbbba
+    hbaabh
+    hbaabh
+    .hhhh.`)
+ // Neutral fitting dummy in the movement laboratory.
+ c.ellipse(53,7,5,5,"w");c.ellipse(52,6,4,4,"v");c.rect(51,10,5,3,"w")
+ c.poly([45,15,50,12,57,12,61,15,58,23,59,30,47,30,48,23],"w")
+ c.poly([46,15,50,12,58,12,60,15,54,19],"v");c.vline(53,17,9,"n")
+})
